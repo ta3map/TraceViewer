@@ -1,0 +1,393 @@
+function TraceViewer
+
+clear all
+disk = 'F';
+main_folder = [disk ':\Neurolab\Ischemia YG\'];
+save_folder =  [main_folder 'Data\Traces'];
+TV_catalogue = [main_folder 'analysis\TraceViewer']
+cd(TV_catalogue)
+trace_viever_data_file = 'trace_viever_data.mat';
+groups = readtable('groups.xls');
+   
+if not(exist(trace_viever_data_file)==2)
+
+    %cd([main_folder 'analysis'])
+    protocol_path = [main_folder 'Protocol\T.xlsx'];
+    Protocol = readtable(protocol_path);
+    group_number = 1;
+    [group_t1_list, t1_list] =  LoadGroup(group_number, groups);
+%     groups = readtable([main_folder 'Protocol\groups.xls']);
+%     t1_list_groups = groups{:,:};
+%     
+%     group_t1_list = t1_list_groups(:, group_number);
+%     group_t1_list(isnan(group_t1_list)) = [];
+%     %group_name = fn(group_number);
+%     
+%     t1_list = unique(reshape(t1_list_groups.',1,[]),'first');
+%     t1_list(isnan(t1_list)) = [];
+    
+    %%
+    [sub, collection, t1_list] =  CollectTraces(t1_list, Protocol, save_folder);
+    %%
+    included = false(numel(t1_list), 1);
+    [C,ia,ib] = intersect(t1_list, group_t1_list);
+    included(ia) = true;
+    %%
+    collection_of_mean = MeanTraces(sub, collection(included));
+    %%
+    save(trace_viever_data_file)
+else
+    load(trace_viever_data_file)
+    clear c0 c1 c2 c3 c4 event f source uit ax
+    
+    
+    
+    % check status
+    %collection = CheckStatus(collection, Protocol);
+end
+
+
+
+%%
+AD_after_OGD_Time = (mean([collection(included).aSD_time]) - mean([collection(included).OGD_time]));
+group_number = 1;
+type_number = 1;
+exp_numb = 1;
+
+fn = groups.Properties.VariableNames;
+group_name = fn(group_number);
+mean_trace_recounted = false;
+
+f = figure(1);
+f.Position = [10  50  1200  750];
+clf
+ax = axes('position', [0.05 0.1 0.65 0.80]);
+hold on
+PlotAllTraces(type_number, collection_of_mean, collection(included), AD_after_OGD_Time, group_name)
+PlotSelectedTrace(type_number, exp_numb, collection(included), AD_after_OGD_Time, [1 0 0])
+%
+% https://www.mathworks.com/help//matlab/ref/uitable.html
+UIxstart = 850;
+IDs = t1_list';
+uit = uitable(f);
+%d = {'Male',true;'Male',true;'Female',false};
+%included = true(numel(IDs), 1);
+T = table(IDs, included, [collection.age]', {collection.name}');%, {collection.Status}', [collection.spikes]'
+uit.Data = table2cell(T);
+uit.Position = [UIxstart 100 350 500];
+uit.ColumnName = {'ID','Included', 'Age', 'name'};%, 'Status'
+uit.ColumnEditable = true;
+uit.CellEditCallback = @updateData;
+uit.CellSelectionCallback = @UITableCellSelection;
+
+% select type button
+c0 = uicontrol;
+c0.String = 'Select type';
+c0.Position = [UIxstart 630 80 30];
+c0.Callback = @SelectType;
+
+% select group button
+c1 = uicontrol;
+c1.String = 'Select Group';
+c1.Position = [UIxstart 600 80 30];
+c1.Callback = @SelectGroup;
+
+% save group button
+c6 = uicontrol;
+c6.String = 'Save Group';
+c6.Position = [UIxstart+80 600 80 30];
+c6.Callback = @SaveGroup;
+
+c10 = uicontrol;
+c10.Style = 'edit';
+c10.String = group_name;
+c10.Position = [UIxstart+80 630 80 30];
+
+% delete group
+c11 = uicontrol;
+c11.String = 'Delete Group';
+c11.Position = [UIxstart+160 600 80 30];
+c11.Callback = @DeleteGroup;
+
+% group name
+% c7 = uicontrol;
+% c7.String = ['Current group:' group_name];
+% c7.Style = 'text';
+% c7.Position = [UIxstart+160 600 80 30];
+
+% select ID button
+% c1 = uicontrol;
+% c1.String = 'Select ID';
+% c1.Position = [UIxstart 600 80 30];
+% c1.Callback = @SelectID;
+
+% recount button
+c2 = uicontrol;
+c2.String = '(Re)count mean trace';
+c2.Position = [UIxstart 670 150 30];
+c2.Callback = @RecountMeanTrace;
+
+% redraw button
+c3 = uicontrol;
+c3.String = 'automatically';
+c3.Style = 'checkbox';
+c3.Position = [UIxstart+150 670 100 30];
+%c3.Value = false;
+
+% save state
+c4 = uicontrol;
+c4.String = 'Save state';
+c4.Position = [UIxstart+250 600 80 30];
+c4.Callback = @SaveState;
+
+% Show mean trace
+c5 = uicontrol;
+c5.String = 'Show mean trace';
+c5.Style = 'checkbox';
+c5.Position = [UIxstart 700 300 30];
+c5.Value = true;
+c5.Callback = @ReDraw;
+
+% Show mean trace
+c8 = uicontrol;
+c8.String = 'Show selected trace';
+c8.Style = 'checkbox';
+c8.Position = [UIxstart+170 700 300 30];
+c8.Value = true;
+c8.Callback = @ReDraw;
+
+% save state
+c9 = uicontrol;
+c9.String = 'Save picture';
+c9.Position = [UIxstart+250 670 80 30];
+c9.Callback = @SavePicture;
+
+% compare time-events
+c12 = uicontrol;
+c12.String = 'Time-event 1';
+c12.Position = [UIxstart 70 150 30];
+c12.Callback = @TimeEvent1;
+
+c12t = uitable(f);
+c12t.Position = [UIxstart 3 300 60];
+c12t.ColumnName = {'time','value', 'p-value'};%, 'Status'
+
+c12 = uicontrol;
+c12.String = 'Time-event 2';
+c12.Position = [UIxstart+150 70 150 30];
+c12.Callback = @TimeEvent2;
+
+c13 = uicontrol;
+c13.String = 'Save to table';
+c13.Position = [UIxstart+150 70 150 30];
+c13.Callback = @Save2table;
+
+% callbacks
+    function Save2table(source,event)
+        group_data = collection_of_mean(type_number).data;
+        group_time = collection_of_mean(type_number).time + AD_after_OGD_Time;
+        data_type = collection_of_mean(type_number).unit;
+        tempT = table(group_time, group_data);
+        tempT = [table({'Time (min)',data_type}) , tempT]
+        tempT.Properties.VariableNames = {'Time (min)',data_type};
+        writetable(tempT, [group_name '.xls'])
+    end
+%% compare time-events
+Time_event1 = [];
+DataPoints1 = [];
+Time_event2 = [];
+DataPoints2 = [];
+    function TimeEvent1(source,event)
+        if not(mean_trace_recounted)
+            RecountMeanTrace()
+        end
+        c8.Value = false;        
+        ReDraw()
+        
+        Time_event1 = ginput(1);
+        Time_event1(:,2) = []
+        DataPoints1 = getDataPoints(collection(included), type_number, Time_event1-AD_after_OGD_Time);
+        stats_out1 = statistic_procedures(DataPoints1)
+        c12t.Data = table2cell(table(Time_event1, stats_out1.string))
+    end
+
+    function TimeEvent2(source,event)
+        if not(mean_trace_recounted)
+            RecountMeanTrace()
+        end
+        c8.Value = false;        
+        ReDraw()
+        
+        Time_event2 = ginput(1);
+        Time_event2(:,2) = []
+        DataPoints2 = getDataPoints(collection(included), type_number, Time_event2-AD_after_OGD_Time);
+        stats_out1 = statistic_procedures(DataPoints1);
+        stats_out2 = statistic_procedures(DataPoints2)
+        p = ranksum(DataPoints1,DataPoints2)
+        
+        %scatter(Time_events(1), stats_out1.median, 'filled','ro')
+        %scatter(Time_events(1)+zeros(numel(DataPoints1), 1), DataPoints1)
+        %scatter(Time_events(2), stats_out2.median, 'filled','ro')
+        Time_events = [Time_event1; Time_event2];
+        Strings = [stats_out1.string; stats_out2.string]
+        Pvalues = [{''}; {num2str(p)}]
+        c12t.Data = table2cell(table(Time_events, Strings, Pvalues))
+        %save('data', 'Data')
+    end
+%% Save picture
+    function SavePicture(source,event)
+        filename = strcat(group_name, ' group ', collection_of_mean(type_number).type);
+        filepath = char(strcat(TV_catalogue, '\Results\', filename, '.svg'));
+        saveas(f, filepath)
+        filepath = char(strcat(TV_catalogue, '\Results\', filename, '.png'));
+        saveas(f, filepath)
+    end
+%% Delete Group
+    function DeleteGroup(source,event)
+        groups;
+        str_in = c10.String;
+        group_number = findColumnByName(groups, str_in); 
+        if group_number ==-1
+            disp('no such group')
+        else
+            groups(:,group_number) = [];%table(NaN);% cleaning up column
+            disp('group deleted')
+        end       
+        groups;
+        folepath = [main_folder 'analysis\TraceViewer\groups.xls'];
+        delete('groups.xls')
+        writetable(groups,'groups.xls')
+    end
+%% Save Group
+    function SaveGroup(source,event)
+        groups;
+        group_t1_list = t1_list(included);
+        str_in = c10.String;
+        group_number = findColumnByName(groups, str_in); 
+        if group_number ==-1
+            rows = size(groups, 1);
+            newVar = zeros(rows,1)*NaN;% preparing new variable
+            for n = 1:numel(group_t1_list)
+            newVar(n, 1) = group_t1_list(n);% filling in
+            end
+            newTable = table(newVar, 'VariableNames',str_in);
+            groups = [groups, newTable];
+            %groups = addvars(groups,newVar, 'NewVariableNames',str_in);% adding to the table
+        else
+            groups(:,group_number) = table(NaN);% cleaning up column
+            for n = 1:numel(group_t1_list)
+            groups(n,group_number) = table(group_t1_list(n));
+            end
+        end       
+        groups;
+        writetable(groups,'groups.xls')
+    end
+%% save state callback
+    function SaveState(source,event)
+        save(trace_viever_data_file);
+    end
+%% select ID callback
+% https://www.mathworks.com/help/matlab/ref/listdlg.html
+%     function SelectID(source,event)
+%         Included_IDs = IDs(included);
+%         fn = num2str(Included_IDs);
+%         [indx,tf] = listdlg('PromptString',{'Select ID.'},...
+%             'SelectionMode','single','ListString',fn);
+% 
+%         exp_numb = indx;
+%         PlotSelectedTrace(type_number, exp_numb, collection(included), AD_after_OGD_Time)
+%         ReDraw()
+%     end
+%% select group callback
+    function SelectGroup(source,event)     
+        groups = readtable('groups.xls');
+        fn = groups.Properties.VariableNames;
+        [group_number,~] = listdlg('PromptString',{'Select Group.'},...
+            'SelectionMode','single','ListString',fn);
+        group_name = fn(group_number);
+        disp([group_name ' group selected'])
+        
+        [group_t1_list, ~] =  LoadGroup(group_number, groups);
+        included(:) = false;
+        [C,ia,ib] = intersect(t1_list, group_t1_list);
+        included(ia) = true;
+        group_t1_list = C;
+        
+        for i = 1:numel(included)
+        uit.Data{i,2} = included(i);
+        end
+        %c7.String = ['Current group:' group_name];
+        c10.String = group_name;
+        exp_numb = find(included, 1);
+        mean_trace_recounted = false;
+        ReDraw()
+        %RecountMeanTrace()
+    end
+
+%% select type callback
+% https://www.mathworks.com/help/matlab/ref/listdlg.html
+    function SelectType(source,event)
+        fn = {sub.type};
+        [indx,tf] = listdlg('PromptString',{'Select type.'},...
+            'SelectionMode','single','ListString',fn);
+
+        type_number = indx;
+        ReDraw()
+    end
+%% Re-count mean trace callback
+    function RecountMeanTrace(source,event)
+        disp('Recounting...')
+        collection_of_mean = MeanTraces(sub, collection(included));
+        AD_after_OGD_Time = (mean([collection(included).aSD_time]) - mean([collection(included).OGD_time]));
+        %exp_numb = 0; % reset - do not PlotSelectedTrace
+        mean_trace_recounted = true;
+        ReDraw()
+    end
+%% Redraw callback
+    function ReDraw(source,event)        
+        axes(ax);
+        cla
+        hold on
+        
+        if c5.Value% plot all traces
+            PlotAllTraces(type_number, collection_of_mean, collection(included), AD_after_OGD_Time, group_name)
+        end
+        
+        if mean_trace_recounted
+            PlotMeanTrace(collection_of_mean, type_number, AD_after_OGD_Time)
+        end
+        
+        if exp_numb > 0 & c8.Value
+            
+            highlight_color = [255,0,0]/255;
+%             if collection(exp_numb).spikes == 2
+%                 highlight_color = [255,0,0]/255;
+%             else
+%                 highlight_color = [0,0,255]/255;
+%             end
+            
+            if not(included(exp_numb))
+                highlight_color = [0.3 0.3 0.3];
+            end                     
+            
+            
+            PlotSelectedTrace(type_number, exp_numb, collection, AD_after_OGD_Time, highlight_color)
+        end
+    end
+%% Update
+    function updateData(source,event)
+        newSelection = [uit.Data{:,2}]';
+        %if abs(sum(included - newSelection))>0
+        included = newSelection;
+        
+        if c3.Value
+            pause(0.5)
+            RecountMeanTrace()            
+        end        
+    end
+%% ID Selection
+    function UITableCellSelection(app, event)
+        exp_numb = event.Indices(1);
+        ReDraw()
+    end
+end

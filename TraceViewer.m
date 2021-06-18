@@ -1,7 +1,7 @@
 function TraceViewer
 
 clear all
-disk = 'C';
+disk = 'F';
 main_folder = [disk ':\Neurolab\Ischemia YG\'];
 save_folder =  [main_folder 'Data\Traces'];
 TV_catalogue = [main_folder 'analysis\TraceViewer']
@@ -80,33 +80,54 @@ uit.ColumnEditable = true;
 uit.CellEditCallback = @updateData;
 uit.CellSelectionCallback = @UITableCellSelection;
 
+% Type
+UItypeBase = 600;
+c17 = uicontrol;
+c17.Style = 'text';
+c17.FontWeight =  'bold';
+c17.String = 'Type';
+c17.Position = [UIxstart+150 UItypeBase+42 80 30];
+
+c15 = uicontrol;
+c15.Style = 'text';
+c15.String = sub(type_number).type;
+c15.Position = [UIxstart+150 620 80 30];
+
 % select type button
 c0 = uicontrol;
-c0.String = 'Select type';
-c0.Position = [UIxstart 630 80 30];
+c0.String = 'Select';
+c0.Position = [UIxstart+165 600 50 30];
 c0.Callback = @SelectType;
+
+% Group
+UIgroupBase = 600;
+c16 = uicontrol;
+c16.Style = 'text';
+c16.FontWeight =  'bold';
+c16.String = 'Group';
+c16.Position = [UIxstart UIgroupBase+42 80 30];
 
 % select group button
 c1 = uicontrol;
-c1.String = 'Select Group';
-c1.Position = [UIxstart 600 80 30];
+c1.String = 'Select';
+c1.Position = [UIxstart UIgroupBase 50 30];
 c1.Callback = @SelectGroup;
 
 % save group button
 c6 = uicontrol;
-c6.String = 'Save Group';
-c6.Position = [UIxstart+80 600 80 30];
+c6.String = 'Save';
+c6.Position = [UIxstart+50 UIgroupBase 50 30];
 c6.Callback = @SaveGroup;
 
 c10 = uicontrol;
 c10.Style = 'edit';
 c10.String = group_name;
-c10.Position = [UIxstart+80 630 80 30];
+c10.Position = [UIxstart UIgroupBase+30 80 30];
 
 % delete group
 c11 = uicontrol;
-c11.String = 'Delete Group';
-c11.Position = [UIxstart+160 600 80 30];
+c11.String = 'Delete';
+c11.Position = [UIxstart+100 UIgroupBase 50 30];
 c11.Callback = @DeleteGroup;
 
 % group name
@@ -121,18 +142,32 @@ c11.Callback = @DeleteGroup;
 % c1.Position = [UIxstart 600 80 30];
 % c1.Callback = @SelectID;
 
+% UI for mean traces
+UImeanBase = 680;
+
+c14 = uicontrol;
+c14.Style = 'text';
+c14.FontWeight =  'bold';
+c14.String = 'Mean traces';
+c14.Position = [UIxstart UImeanBase+42 80 30];
+
 % recount button
 c2 = uicontrol;
 c2.String = '(Re)count mean trace';
-c2.Position = [UIxstart 670 150 30];
+c2.Position = [UIxstart UImeanBase 150 30];
 c2.Callback = @RecountMeanTrace;
 
 % redraw button
 c3 = uicontrol;
 c3.String = 'automatically';
 c3.Style = 'checkbox';
-c3.Position = [UIxstart+150 670 100 30];
+c3.Position = [UIxstart+150 UImeanBase 100 30];
 %c3.Value = false;
+
+c13 = uicontrol;
+c13.String = 'Save to table';
+c13.Position = [UIxstart+250 UImeanBase 80 30];
+c13.Callback = @Save2table;
 
 % save state
 c4 = uicontrol;
@@ -140,11 +175,13 @@ c4.String = 'Save state';
 c4.Position = [UIxstart+250 600 80 30];
 c4.Callback = @SaveState;
 
+
+
 % Show mean trace
 c5 = uicontrol;
 c5.String = 'Show mean trace';
 c5.Style = 'checkbox';
-c5.Position = [UIxstart 700 300 30];
+c5.Position = [UIxstart UImeanBase+30 300 30];
 c5.Value = true;
 c5.Callback = @ReDraw;
 
@@ -152,14 +189,14 @@ c5.Callback = @ReDraw;
 c8 = uicontrol;
 c8.String = 'Show selected trace';
 c8.Style = 'checkbox';
-c8.Position = [UIxstart+170 700 300 30];
+c8.Position = [UIxstart+120 UImeanBase+30 150 30];
 c8.Value = true;
 c8.Callback = @ReDraw;
 
 % save state
 c9 = uicontrol;
 c9.String = 'Save picture';
-c9.Position = [UIxstart+250 670 80 30];
+c9.Position = [UIxstart+250 630 80 30];
 c9.Callback = @SavePicture;
 
 % compare time-events
@@ -177,7 +214,17 @@ c12.String = 'Time-event 2';
 c12.Position = [UIxstart+150 70 150 30];
 c12.Callback = @TimeEvent2;
 
+
+
 % callbacks
+    function Save2table(source,event)
+        group_data = collection_of_mean(type_number).data;
+        group_time = collection_of_mean(type_number).time + AD_after_OGD_Time;
+        data_type = sub(type_number).type;
+        tempT = table(group_time', group_data');
+        tempT.Properties.VariableNames = {'Time_min',data_type};
+        writetable(tempT, [TV_catalogue '\Results\' char(group_name) ' mean ' data_type '.xls'])
+    end
 %% compare time-events
 Time_event1 = [];
 DataPoints1 = [];
@@ -318,6 +365,7 @@ DataPoints2 = [];
             'SelectionMode','single','ListString',fn);
 
         type_number = indx;
+        c15.String = sub(type_number).type;
         ReDraw()
     end
 %% Re-count mean trace callback
