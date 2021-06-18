@@ -1,0 +1,195 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x000000006996f3e2, pid=9104, tid=8840
+#
+# JRE version:  (7.0_60-b19) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (24.60-b09 mixed mode windows-amd64 compressed oops)
+# Problematic frame:
+# V  [jvm.dll+0x5f3e2]
+#
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.sun.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000000023df000):  JavaThread "main" [_thread_in_vm, id=8840, stack(0x0000000002670000,0x0000000002770000)]
+
+siginfo: ExceptionCode=0xc0000005, reading address 0xffffffffffffffff
+
+Registers:
+RAX=0x0000000002277af0, RBX=0x000080000abfdd00, RCX=0x000000000226b3b0, RDX=0x0000000000000231
+RSP=0x000000000276dc70, RBP=0x000000007258ff30, RSI=0x000000000276dd70, RDI=0x0000000000000002
+R8 =0x000000000225ab1d, R9 =0x0000000000000022, R10=0x000000000000000c, R11=0x000000007258ff30
+R12=0x0000000000000022, R13=0x000000000225ab1d, R14=0x000000000226b3b0, R15=0x000000000276e520
+RIP=0x000000006996f3e2, EFLAGS=0x0000000000010202
+
+Top of Stack: (sp=0x000000000276dc70)
+0x000000000276dc70:   000000000226b3b0 0000000000004bf9
+0x000000000276dc80:   000000000276dd80 000000000276ddc0
+0x000000000276dc90:   0000000000000037 000000000225ab1d
+0x000000000276dca0:   0000000000000037 000000006996f4d4
+0x000000000276dcb0:   0000000000000022 000000000276ddf0
+0x000000000276dcc0:   000000000276dd70 000000000225ab1d
+0x000000000276dcd0:   000000007258ff30 000000000000000d
+0x000000000276dce0:   0000000000000022 0000000069952d9c
+0x000000000276dcf0:   00000000023df000 0000000000000022
+0x000000000276dd00:   00000000023df000 0000000000000018
+0x000000000276dd10:   000000000276ddc0 000000000276de00
+0x000000000276dd20:   000000000276dde0 00000000023df000
+0x000000000276dd30:   0000000000000022 000000cb00000001
+0x000000000276dd40:   000000000225a800 000000000225b835
+0x000000000276dd50:   000000000225ab3f 00000000022764b0
+0x000000000276dd60:   02003f0025000100 0000000000000001 
+
+Instructions: (pc=0x000000006996f3e2)
+0x000000006996f3c2:   48 63 d2 33 ff 48 8b 1c d0 45 8b e1 4d 8b e8 4c
+0x000000006996f3d2:   8b f1 48 85 db 74 4a 8b 6c 24 60 0f 1f 00 ff c7
+0x000000006996f3e2:   39 2b 75 16 48 8b 73 10 45 8b c4 49 8b d5 48 8b
+0x000000006996f3f2:   ce e8 68 81 0b 00 84 c0 75 48 48 8b 5b 08 48 83 
+
+
+Register to memory mapping:
+
+RAX=0x0000000002277af0 is an unknown value
+RBX=0x000080000abfdd00 is an unknown value
+RCX=0x000000000226b3b0 is an unknown value
+RDX=0x0000000000000231 is an unknown value
+RSP=0x000000000276dc70 is pointing into the stack for thread: 0x00000000023df000
+RBP=0x000000007258ff30 is an unknown value
+RSI=0x000000000276dd70 is pointing into the stack for thread: 0x00000000023df000
+RDI=0x0000000000000002 is an unknown value
+R8 =0x000000000225ab1d is an unknown value
+R9 =0x0000000000000022 is an unknown value
+R10=0x000000000000000c is an unknown value
+R11=0x000000007258ff30 is an unknown value
+R12=0x0000000000000022 is an unknown value
+R13=0x000000000225ab1d is an unknown value
+R14=0x000000000226b3b0 is an unknown value
+R15=0x000000000276e520 is pointing into the stack for thread: 0x00000000023df000
+
+
+Stack: [0x0000000002670000,0x0000000002770000],  sp=0x000000000276dc70,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x5f3e2]
+
+[error occurred during error reporting (printing native stack), id 0xc0000005]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  sun.misc.VM.saveAndRemoveProperties(Ljava/util/Properties;)V+46
+j  java.lang.System.initializeSystemClass()V+20
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x000000000abf8800 JavaThread "Finalizer" daemon [_thread_blocked, id=8532, stack(0x000000000c070000,0x000000000c170000)]
+  0x000000000abf1800 JavaThread "Reference Handler" daemon [_thread_blocked, id=7708, stack(0x000000000be10000,0x000000000bf10000)]
+=>0x00000000023df000 JavaThread "main" [_thread_in_vm, id=8840, stack(0x0000000002670000,0x0000000002770000)]
+
+Other Threads:
+  0x000000000abe9800 VMThread [stack: 0x000000000bc80000,0x000000000bd80000] [id=9176]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap
+ PSYoungGen      total 38912K, used 1351K [0x00000007d5680000, 0x00000007d8180000, 0x0000000800000000)
+  eden space 33792K, 4% used [0x00000007d5680000,0x00000007d57d1fd8,0x00000007d7780000)
+  from space 5120K, 0% used [0x00000007d7c80000,0x00000007d7c80000,0x00000007d8180000)
+  to   space 5120K, 0% used [0x00000007d7780000,0x00000007d7780000,0x00000007d7c80000)
+ ParOldGen       total 87040K, used 0K [0x0000000780400000, 0x0000000785900000, 0x00000007d5680000)
+  object space 87040K, 0% used [0x0000000780400000,0x0000000780400000,0x0000000785900000)
+ PSPermGen       total 21504K, used 1222K [0x000000077b200000, 0x000000077c700000, 0x0000000780400000)
+  object space 21504K, 5% used [0x000000077b200000,0x000000077b331960,0x000000077c700000)
+
+Card table byte_map: [0x0000000005770000,0x0000000005ba0000] byte_map_base: 0x0000000001b97000
+
+Polling page: 0x0000000000130000
+
+Code Cache  [0x0000000002770000, 0x00000000029e0000, 0x0000000005770000)
+ total_blobs=114 nmethods=0 adapters=90 free_code_cache=48798Kb largest_free_block=49969600
+
+Compilation events (0 events):
+No events
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Internal exceptions (1 events):
+Event: 0.023 Thread 0x00000000023df000 Threw 0x00000007d5690750 at C:\re\jdk7u60\1081\hotspot\src\share\vm\prims\jni.cpp:3991
+
+Events (10 events):
+Event: 0.027 loading class 0x00000000022b2c40 done
+Event: 0.027 loading class 0x00000000022cd890
+Event: 0.027 loading class 0x00000000022cd7a0
+Event: 0.027 loading class 0x00000000022cd7a0 done
+Event: 0.027 loading class 0x00000000022cd890 done
+Event: 0.027 loading class 0x00000000022b2c70
+Event: 0.027 loading class 0x00000000022abae0
+Event: 0.027 loading class 0x00000000022abae0 done
+Event: 0.027 loading class 0x00000000022b2c70 done
+Event: 0.027 loading class 0x00000000022ad9a0
+
+
+Dynamic libraries:
+0x000000013fc30000 - 0x000000013fc63000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\java.exe
+0x0000000076f40000 - 0x00000000770ea000 	C:\Windows\SYSTEM32\ntdll.dll
+0x0000000076860000 - 0x000000007697f000 	C:\Windows\system32\kernel32.dll
+0x000007fefd590000 - 0x000007fefd5fa000 	C:\Windows\system32\KERNELBASE.dll
+0x000007feff030000 - 0x000007feff10b000 	C:\Windows\system32\ADVAPI32.dll
+0x000007fefef60000 - 0x000007fefefff000 	C:\Windows\system32\msvcrt.dll
+0x000007fefd950000 - 0x000007fefd96f000 	C:\Windows\SYSTEM32\sechost.dll
+0x000007feff120000 - 0x000007feff24d000 	C:\Windows\system32\RPCRT4.dll
+0x0000000076980000 - 0x0000000076a7a000 	C:\Windows\system32\USER32.dll
+0x000007fefe870000 - 0x000007fefe8d7000 	C:\Windows\system32\GDI32.dll
+0x000007feff110000 - 0x000007feff11e000 	C:\Windows\system32\LPK.dll
+0x000007fefe700000 - 0x000007fefe7ca000 	C:\Windows\system32\USP10.dll
+0x000007fefbf70000 - 0x000007fefc164000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.17514_none_fa396087175ac9ac\COMCTL32.dll
+0x000007fefeb70000 - 0x000007fefebe1000 	C:\Windows\system32\SHLWAPI.dll
+0x000007feff000000 - 0x000007feff02e000 	C:\Windows\system32\IMM32.DLL
+0x000007fefee50000 - 0x000007fefef59000 	C:\Windows\system32\MSCTF.dll
+0x00000000693f0000 - 0x00000000694c2000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\msvcr100.dll
+0x0000000069910000 - 0x000000006a0e2000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\server\jvm.dll
+0x000007fefa100000 - 0x000007fefa109000 	C:\Windows\system32\WSOCK32.dll
+0x000007fefedf0000 - 0x000007fefee3d000 	C:\Windows\system32\WS2_32.dll
+0x000007fefee40000 - 0x000007fefee48000 	C:\Windows\system32\NSI.dll
+0x000007fefac10000 - 0x000007fefac4b000 	C:\Windows\system32\WINMM.dll
+0x0000000077110000 - 0x0000000077117000 	C:\Windows\system32\PSAPI.DLL
+0x000000006b600000 - 0x000000006b60f000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\verify.dll
+0x000000006b4c0000 - 0x000000006b4e8000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\java.dll
+0x000000006b500000 - 0x000000006b515000 	C:\Program Files\MATLAB\R2016a\sys\java\jre\win64\jre\bin\zip.dll
+0x000007fef94e0000 - 0x000007fef9605000 	C:\Windows\system32\dbghelp.dll
+
+VM Arguments:
+java_command: com.mathworks.fatalexit.FatalExitFrame C:\Users\User\AppData\Local\Temp\matlab_crash_dump.800-1
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:\Program Files\MATLAB\R2016a\bin\win64;C:\Program Files (x86)\AMD APP\bin\x86_64;C:\Program Files (x86)\AMD APP\bin\x86;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files (x86)\ATI Technologies\ATI.ACE\Core-Static;C:\Program Files\MATLAB\R2018a\runtime\win64;C:\Program Files\MATLAB\R2018a\bin;C:\Program Files\MATLAB\R2016a\runtime\win64;C:\Program Files\MATLAB\R2016a\bin;C:\Program Files\MATLAB\R2014a\runtime\win64;C:\Program Files\MATLAB\R2014a\bin;C:\Program Files (x86)\IVI Foundation\VISA\WinNT\Bin\;C:\Program Files\IVI Foundation\VISA\Win64\Bin\;C:\Program Files (x86)\IVI Foundation\VISA\WinNT\Bin;C:\Program Files (x86)\IVI Foundation\IVI\bin;C:\Program Files\IVI Foundation\IVI\bin;C:\Program Files\MATLAB\R2016a\polyspace\bin
+USERNAME=User
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 42 Stepping 7, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 7 , 64 bit Build 7601 Service Pack 1
+
+CPU:total 4 (4 cores per cpu, 1 threads per core) family 6 model 42 stepping 7, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, aes, tsc, tscinvbit
+
+Memory: 4k page, physical 8371512k(4647676k free), swap 10466804k(6253364k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (24.60-b09) for windows-amd64 JRE (1.7.0_60-b19), built on May  7 2014 12:55:18 by "java_re" with unknown MS VC++:1600
+
+time: Fri Jun 04 17:12:52 2021
+elapsed time: 0 seconds
+
