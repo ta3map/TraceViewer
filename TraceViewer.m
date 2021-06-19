@@ -37,16 +37,8 @@ if not(exist(trace_viever_data_file)==2)
     %%
     save(trace_viever_data_file)
 else
-    load(trace_viever_data_file)
-    clear c0 c1 c2 c3 c4 event f source uit ax
-    
-    
-    
-    % check status
-    %collection = CheckStatus(collection, Protocol);
+    load(trace_viever_data_file)  
 end
-
-
 
 %%
 AD_after_OGD_Time = (mean([collection(included).aSD_time]) - mean([collection(included).OGD_time]));
@@ -64,17 +56,32 @@ clf
 ax = axes('position', [0.05 0.1 0.65 0.80]);
 hold on
 PlotAllTraces(type_number, collection_of_mean, collection(included), AD_after_OGD_Time, group_name)
-PlotSelectedTrace(type_number, exp_numb, collection(included), AD_after_OGD_Time, [1 0 0])
-%
-% https://www.mathworks.com/help//matlab/ref/uitable.html
+%PlotSelectedTrace(type_number, exp_numb, collection(included), AD_after_OGD_Time, [1 0 0])
+
+% Table
 UIxstart = 850;
+c18 = uicontrol;
+c18.Style = 'text';
+c18.FontWeight =  'bold';
+c18.String = 'Experiments';
+c18.Position = [UIxstart 560 80 30];
+
+% Show mean trace
+c8 = uicontrol;
+c8.String = 'Show selected';
+c8.Style = 'checkbox';
+c8.Position = [UIxstart+80 568 150 30];
+c8.Value = true;
+c8.Callback = @ReDraw;
+
+% https://www.mathworks.com/help//matlab/ref/uitable.html
 IDs = t1_list';
 uit = uitable(f);
 %d = {'Male',true;'Male',true;'Female',false};
 %included = true(numel(IDs), 1);
 T = table(IDs, included, [collection.age]', {collection.name}');%, {collection.Status}', [collection.spikes]'
 uit.Data = table2cell(T);
-uit.Position = [UIxstart 100 350 500];
+uit.Position = [UIxstart 100 350 470];
 uit.ColumnName = {'ID','Included', 'Age', 'name'};%, 'Status'
 uit.ColumnEditable = true;
 uit.CellEditCallback = @updateData;
@@ -101,6 +108,7 @@ c0.Callback = @SelectType;
 
 % Group
 UIgroupBase = 600;
+
 c16 = uicontrol;
 c16.Style = 'text';
 c16.FontWeight =  'bold';
@@ -149,7 +157,7 @@ c14 = uicontrol;
 c14.Style = 'text';
 c14.FontWeight =  'bold';
 c14.String = 'Mean traces';
-c14.Position = [UIxstart UImeanBase+42 80 30];
+c14.Position = [UIxstart UImeanBase+22 80 30];
 
 % recount button
 c2 = uicontrol;
@@ -181,17 +189,9 @@ c4.Callback = @SaveState;
 c5 = uicontrol;
 c5.String = 'Show mean trace';
 c5.Style = 'checkbox';
-c5.Position = [UIxstart UImeanBase+30 300 30];
+c5.Position = [UIxstart+80 UImeanBase+30 300 30];
 c5.Value = true;
 c5.Callback = @ReDraw;
-
-% Show mean trace
-c8 = uicontrol;
-c8.String = 'Show selected trace';
-c8.Style = 'checkbox';
-c8.Position = [UIxstart+120 UImeanBase+30 150 30];
-c8.Value = true;
-c8.Callback = @ReDraw;
 
 % save state
 c9 = uicontrol;
@@ -217,6 +217,7 @@ c12.Callback = @TimeEvent2;
 
 
 % callbacks
+%% Save to table
     function Save2table(source,event)
         group_data = collection_of_mean(type_number).data;
         group_time = collection_of_mean(type_number).time + AD_after_OGD_Time;
@@ -224,6 +225,9 @@ c12.Callback = @TimeEvent2;
         tempT = table(group_time', group_data');
         tempT.Properties.VariableNames = {'Time_min',data_type};
         writetable(tempT, [TV_catalogue '\Results\' char(group_name) ' mean ' data_type '.xls'])
+        c13.String = 'SAVED';
+        pause(0.5)
+        c13.String = 'Save to table';
     end
 %% compare time-events
 Time_event1 = [];
@@ -314,6 +318,9 @@ DataPoints2 = [];
         end       
         groups;
         writetable(groups,'groups.xls')
+        c6.String = 'SAVED';
+        pause(0.5)
+        c6.String = 'Save';
     end
 %% save state callback
     function SaveState(source,event)
@@ -338,7 +345,7 @@ DataPoints2 = [];
         [group_number,~] = listdlg('PromptString',{'Select Group.'},...
             'SelectionMode','single','ListString',fn);
         group_name = fn(group_number);
-        disp([group_name ' group selected'])
+        disp([char(group_name) ' group selected'])
         
         [group_t1_list, ~] =  LoadGroup(group_number, groups);
         included(:) = false;
