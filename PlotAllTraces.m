@@ -12,7 +12,7 @@ function PlotAllTraces(type_number, collection_of_mean, collection, AD_after_OGD
     %q75 = collection_of_mean(type_number).q75;
     
     group_time = collection_of_mean(type_number).time + AD_after_OGD_Time;
-    OGD_endTime = mean([collection.wash_delay]) + AD_after_OGD_Time;
+    OGD_endTime = nanmean([collection.wash_delay]) + AD_after_OGD_Time;
     %group_color = group_colors(group_number, :);
 
     
@@ -36,6 +36,7 @@ function PlotAllTraces(type_number, collection_of_mean, collection, AD_after_OGD
     %plot(group_time, group_data, 'linewidth', 2, 'color', [0.3 0.3 0.3], 'DisplayName', ['mean trace'])
     Ylims = ylim;    
     scatter(0, Ylims(2), 'V', 'linewidth', 2, 'markeredgecolor', [0.5 0.5 0.5], 'displayname', 'OGD start')
+    scatter(AD_after_OGD_Time, Ylims(2), 'V', 'linewidth', 2, 'markeredgecolor', [0.5 0 0], 'displayname', 'aSD')
     scatter(OGD_endTime, Ylims(2), 'V', 'linewidth', 2, 'markeredgecolor', [0 0 0], 'displayname', ['OGD end'])
     %Lines(AD_after_OGD_Time, [],[0.5 0.5 0.5], '--', 'displayname', 'aSD')
     

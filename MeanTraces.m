@@ -81,12 +81,6 @@ function collection_of_mean = MeanTraces(sub, collection)
             collection_of_mean(type_number).time(t) = time_minutes;
         end
 
-        collection_of_mean(type_number).baseline = nanmean(baselines);
-        if collection_of_mean(type_number).count_baseline == 0
-           collection_of_mean(type_number).data = collection_of_mean(type_number).data;% + collection_of_mean(type_number).baseline;
-           collection_of_mean(type_number).q25 = collection_of_mean(type_number).q25;% + collection_of_mean(type_number).baseline;
-           collection_of_mean(type_number).q75 = collection_of_mean(type_number).q75;% + collection_of_mean(type_number).baseline;
-        end
     end
     delete(wb)
     

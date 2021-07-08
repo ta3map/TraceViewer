@@ -59,18 +59,18 @@ PlotAllTraces(type_number, collection_of_mean, collection(included), AD_after_OG
 %PlotSelectedTrace(type_number, exp_numb, collection(included), AD_after_OGD_Time, [1 0 0])
 
 % Table
-UIxstart = 850;
+UIx_start = 850;
 c18 = uicontrol;
 c18.Style = 'text';
 c18.FontWeight =  'bold';
 c18.String = 'Experiments';
-c18.Position = [UIxstart 560 80 30];
+c18.Position = [UIx_start 560 80 30];
 
 % Show mean trace
 c8 = uicontrol;
 c8.String = 'Show selected';
 c8.Style = 'checkbox';
-c8.Position = [UIxstart+80 568 150 30];
+c8.Position = [UIx_start+80 568 150 30];
 c8.Value = true;
 c8.Callback = @ReDraw;
 
@@ -81,7 +81,7 @@ uit = uitable(f);
 %included = true(numel(IDs), 1);
 T = table(IDs, included, [collection.age]', {collection.name}');%, {collection.Status}', [collection.spikes]'
 uit.Data = table2cell(T);
-uit.Position = [UIxstart 100 350 470];
+uit.Position = [UIx_start 100 350 470];
 uit.ColumnName = {'ID','Included', 'Age', 'name'};%, 'Status'
 uit.ColumnEditable = true;
 uit.CellEditCallback = @updateData;
@@ -93,49 +93,49 @@ c17 = uicontrol;
 c17.Style = 'text';
 c17.FontWeight =  'bold';
 c17.String = 'Type';
-c17.Position = [UIxstart+150 UItypeBase+42 80 30];
+c17.Position = [UIx_start+150 UItypeBase+42 80 30];
 
 c15 = uicontrol;
 c15.Style = 'text';
 c15.String = sub(type_number).type;
-c15.Position = [UIxstart+150 620 80 30];
+c15.Position = [UIx_start+150 620 80 30];
 
 % select type button
 c0 = uicontrol;
 c0.String = 'Select';
-c0.Position = [UIxstart+165 600 50 30];
+c0.Position = [UIx_start+165 600 50 30];
 c0.Callback = @SelectType;
 
 % Group
-UIgroupBase = 600;
+UI_group_base = 600;
 
 c16 = uicontrol;
 c16.Style = 'text';
 c16.FontWeight =  'bold';
 c16.String = 'Group';
-c16.Position = [UIxstart UIgroupBase+42 80 30];
+c16.Position = [UIx_start UI_group_base+42 80 30];
 
 % select group button
 c1 = uicontrol;
 c1.String = 'Select';
-c1.Position = [UIxstart UIgroupBase 50 30];
+c1.Position = [UIx_start UI_group_base 50 30];
 c1.Callback = @SelectGroup;
 
 % save group button
 c6 = uicontrol;
 c6.String = 'Save';
-c6.Position = [UIxstart+50 UIgroupBase 50 30];
+c6.Position = [UIx_start+50 UI_group_base 50 30];
 c6.Callback = @SaveGroup;
 
 c10 = uicontrol;
 c10.Style = 'edit';
 c10.String = group_name;
-c10.Position = [UIxstart UIgroupBase+30 80 30];
+c10.Position = [UIx_start UI_group_base+30 80 30];
 
 % delete group
 c11 = uicontrol;
 c11.String = 'Delete';
-c11.Position = [UIxstart+100 UIgroupBase 50 30];
+c11.Position = [UIx_start+100 UI_group_base 50 30];
 c11.Callback = @DeleteGroup;
 
 % group name
@@ -151,36 +151,36 @@ c11.Callback = @DeleteGroup;
 % c1.Callback = @SelectID;
 
 % UI for mean traces
-UImeanBase = 680;
+UI_mean_base = 680;
 
 c14 = uicontrol;
 c14.Style = 'text';
 c14.FontWeight =  'bold';
 c14.String = 'Mean traces';
-c14.Position = [UIxstart UImeanBase+22 80 30];
+c14.Position = [UIx_start UI_mean_base+22 80 30];
 
 % recount button
 c2 = uicontrol;
 c2.String = '(Re)count mean trace';
-c2.Position = [UIxstart UImeanBase 150 30];
+c2.Position = [UIx_start UI_mean_base 150 30];
 c2.Callback = @RecountMeanTrace;
 
 % redraw button
 c3 = uicontrol;
 c3.String = 'automatically';
 c3.Style = 'checkbox';
-c3.Position = [UIxstart+150 UImeanBase 100 30];
+c3.Position = [UIx_start+150 UI_mean_base 100 30];
 %c3.Value = false;
 
 c13 = uicontrol;
 c13.String = 'Save to table';
-c13.Position = [UIxstart+250 UImeanBase 80 30];
+c13.Position = [UIx_start+250 UI_mean_base 80 30];
 c13.Callback = @Save2table;
 
 % save state
 c4 = uicontrol;
 c4.String = 'Save state';
-c4.Position = [UIxstart+250 600 80 30];
+c4.Position = [UIx_start+250 600 80 30];
 c4.Callback = @SaveState;
 
 
@@ -189,29 +189,29 @@ c4.Callback = @SaveState;
 c5 = uicontrol;
 c5.String = 'Show mean trace';
 c5.Style = 'checkbox';
-c5.Position = [UIxstart+80 UImeanBase+30 300 30];
+c5.Position = [UIx_start+80 UI_mean_base+30 300 30];
 c5.Value = true;
 c5.Callback = @ReDraw;
 
 % save state
 c9 = uicontrol;
 c9.String = 'Save picture';
-c9.Position = [UIxstart+250 630 80 30];
+c9.Position = [UIx_start+250 630 80 30];
 c9.Callback = @SavePicture;
 
 % compare time-events
 c12 = uicontrol;
 c12.String = 'Time-event 1';
-c12.Position = [UIxstart 70 150 30];
+c12.Position = [UIx_start 70 150 30];
 c12.Callback = @TimeEvent1;
 
 c12t = uitable(f);
-c12t.Position = [UIxstart 3 300 60];
+c12t.Position = [UIx_start 3 300 60];
 c12t.ColumnName = {'time','value', 'p-value'};%, 'Status'
 
 c12 = uicontrol;
 c12.String = 'Time-event 2';
-c12.Position = [UIxstart+150 70 150 30];
+c12.Position = [UIx_start+150 70 150 30];
 c12.Callback = @TimeEvent2;
 
 
