@@ -1,7 +1,7 @@
 function TraceViewer
 
 clear all
-disk = 'F';
+disk = 'D';
 main_folder = [disk ':\Neurolab\Ischemia YG\'];
 save_folder =  [main_folder 'Data\Traces'];
 TV_catalogue = [main_folder 'analysis\TraceViewer']

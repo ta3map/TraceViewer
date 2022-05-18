@@ -128,8 +128,8 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
         collection(experiment_n).wash_delay = Protocol.wash_delay(protocol_index);
         collection(experiment_n).wash_time = Protocol.wash_time(protocol_index);
         collection(experiment_n).age = Protocol.age(protocol_index);
-        t1
-        protocol_index
+%         t1
+%         protocol_index
         Protocol.abf_file_path{protocol_index}
         [~,name,~] = fileparts(Protocol.abf_file_path{protocol_index});
         collection(experiment_n).name = name;
