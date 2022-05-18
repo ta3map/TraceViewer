@@ -25,6 +25,7 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
         sub(4).type = 'tissue_resistance';
         sub(5).type = 'OIS_trace';
         sub(6).type = 'borders_expansion';
+        sub(7).type = 'small_spikes';
 
 
         sub(1).name = '';
@@ -33,14 +34,17 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
         sub(4).name = '';
         sub(5).name = '';
         sub(6).name = '';
+        sub(7).name = '';
 
+        % check if the data is present
         valid_flag = true;
         for i = 1:size(sub,2)
             filename = [num2str(t1) '_' sub(i).type sub(i).name];
             filepath = [save_folder '\' sub(i).type '\' filename '.mat'];
             if exist(filepath) == 2
                 sub(i).mat = load(filepath, 'CDS_baseline', 'CBL_time','lfp_mv', ...
-                    'Resistance', 'SignalsIOS', 'distance', 'Resistance_time', 'Time');
+                    'Resistance', 'SignalsIOS', 'distance', 'Resistance_time', 'Time', ...
+                    'peak_prom', 'CBL_time');
             else
                 sub(i).mat = [];
                 %avaliable_t1_list(avaliable_t1_list == t1) = [];
@@ -104,13 +108,22 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
                 sub(6).time = nan;                
             end
 
+            %spiking component
+            if isfield(sub(7).mat, 'peak_prom')
+                sub(7).data = sub(7).mat.peak_prom;     
+                sub(7).time = sub(7).mat.CBL_time';
+            else
+                sub(7).data = nan;     
+                sub(7).time = nan;                
+            end
+            
             sub = rmfield(sub, 'mat');
             sub = rmfield(sub, 'name');
 
             Subs = [Subs; sub];
         end
     end
-    
+    % adding info about the experiment
     experiments = numel(avaliable_t1_list);
     experiment_n = 0;
     for t1 = avaliable_t1_list
@@ -130,7 +143,7 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
         collection(experiment_n).age = Protocol.age(protocol_index);
 %         t1
 %         protocol_index
-        Protocol.abf_file_path{protocol_index}
+        Protocol.abf_file_path{protocol_index};
         [~,name,~] = fileparts(Protocol.abf_file_path{protocol_index});
         collection(experiment_n).name = name;
         Status = Protocol.Status_0_unknown_1_outside_out_2_Survived_(protocol_index);

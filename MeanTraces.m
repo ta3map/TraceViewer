@@ -28,6 +28,7 @@ function collection_of_mean = MeanTraces(sub, collection)
     collection_of_mean(4).count_baseline = 0;
     collection_of_mean(5).count_baseline = 1;
     collection_of_mean(6).count_baseline = 1;
+    collection_of_mean(7).count_baseline = 0;
     
     types = numel(sub);
     
@@ -90,6 +91,7 @@ function collection_of_mean = MeanTraces(sub, collection)
     collection_of_mean(4).type = 'tissue''s resistance';
     collection_of_mean(5).type = 'OIS trace';
     collection_of_mean(6).type = 'borders expansion';
+    collection_of_mean(7).type = 'spike prom';
 
     collection_of_mean(1).unit = 'cell (mV)';
     collection_of_mean(2).unit = 'LFP (mV)';
@@ -97,4 +99,5 @@ function collection_of_mean = MeanTraces(sub, collection)
     collection_of_mean(4).unit = 'tissue''s R (MOhm)';
     collection_of_mean(5).unit = 'OIS (%)';
     collection_of_mean(6).unit = 'expansion (\mum)';
+    collection_of_mean(7).type = 'prominence (mV)';
 end 

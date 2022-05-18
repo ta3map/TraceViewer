@@ -26,13 +26,13 @@ if not(exist(trace_viever_data_file)==2)
 %     t1_list = unique(reshape(t1_list_groups.',1,[]),'first');
 %     t1_list(isnan(t1_list)) = [];
     
-    %%
+    %% collection of various types of data
     [sub, collection, t1_list] =  CollectTraces(t1_list, Protocol, save_folder);
     %%
     included = false(numel(t1_list), 1);
     [C,ia,ib] = intersect(t1_list, group_t1_list);
     included(ia) = true;
-    %%
+    %% average trace for all types of data
     collection_of_mean = MeanTraces(sub, collection(included));
     %%
     save(trace_viever_data_file)
