@@ -99,5 +99,13 @@ function collection_of_mean = MeanTraces(sub, collection)
     collection_of_mean(4).unit = 'tissue''s R (MOhm)';
     collection_of_mean(5).unit = 'OIS (%)';
     collection_of_mean(6).unit = 'expansion (\mum)';
-    collection_of_mean(7).type = 'prominence (mV)';
+    collection_of_mean(7).unit = 'prominence (mV)';
+    
+    for type_number = 1:7
+        for experiment_n = 1:size(collection,2)
+            collection_of_mean(type_number).origin(experiment_n).data = collection(experiment_n).all_data(type_number).data;
+            collection_of_mean(type_number).origin(experiment_n).time = collection(experiment_n).all_data(type_number).time - collection(experiment_n).aSD_time;
+            collection_of_mean(type_number).ID(experiment_n) = collection(experiment_n).ID;
+        end
+    end
 end 

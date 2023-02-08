@@ -135,12 +135,25 @@ function [sub, collection, avaliable_t1_list] =  CollectTraces(t1_list, Protocol
         %collection(experiment_n).name = Protocol.name{protocol_index};
         collection(experiment_n).ExperimentTime = sub(1).time(end);
         collection(experiment_n).aSD_time = Protocol.aSD_time(protocol_index);
+%         collection(experiment_n).Valley_time = Protocol.Valley_time(protocol_index);
         collection(experiment_n).SW_time = Protocol.SW_time(protocol_index);
         collection(experiment_n).OGD_time = Protocol.OGD_time(protocol_index);
         collection(experiment_n).all_data = sub;
         collection(experiment_n).wash_delay = Protocol.wash_delay(protocol_index);
         collection(experiment_n).wash_time = Protocol.wash_time(protocol_index);
         collection(experiment_n).age = Protocol.age(protocol_index);
+        
+        filepath = [save_folder '\MP_events\' num2str(t1) '_MP_events.mat'];
+        if exist(filepath) == 2
+            clear event_table
+            load(filepath, 'event_table');
+            if ismember('Valley_time',event_table.Properties.VariableNames)
+                collection(experiment_n).Valley_time = event_table.Valley_time;
+            else
+                collection(experiment_n).Valley_time = nan;
+            end
+        end
+        
 %         t1
 %         protocol_index
         Protocol.abf_file_path{protocol_index};
